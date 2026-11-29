@@ -129,15 +129,18 @@ Generates a self-contained script with argparse, variable extraction from a real
 ```python
 def extract_variables(finding: dict) -> dict:
     """Extract playbook variables from a GuardDuty finding."""
-    principal_id = finding.get("resource", {}).get("accessKeyDetails", {}).get("userName", "UNKNOWN")
+    principal_id = (
+        finding.get("resource", {}).get("accessKeyDetails", {}).get("userName", "UNKNOWN")
+    )
     account_id = finding.get("accountId", "UNKNOWN")
     region = finding.get("region", "UNKNOWN")
     return {"principal_id": principal_id, "account_id": account_id, "region": region}
 
+
 def attach_deny_all_policy(variables: dict, dry_run: bool = False) -> None:
     """Attach an inline DenyAll policy to the IAM user to block all API access"""
     print(f"\n[CONTAINMENT] Attach DenyAll policy")
-    cmd = f"""aws iam put-user-policy --user-name {variables['principal_id']} ..."""
+    cmd = f"""aws iam put-user-policy --user-name {variables["principal_id"]} ..."""
     if dry_run:
         print(f"  [DRY RUN] Skipping execution.")
         return
