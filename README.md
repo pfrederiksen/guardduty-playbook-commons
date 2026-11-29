@@ -1,3 +1,5 @@
+![guardduty-playbook-commons](docs/images/header.png)
+
 [![CI](https://github.com/pfrederiksen/guardduty-playbook-commons/actions/workflows/ci.yml/badge.svg)](https://github.com/pfrederiksen/guardduty-playbook-commons/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/guardduty-playbook-commons)](https://pypi.org/project/guardduty-playbook-commons/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
